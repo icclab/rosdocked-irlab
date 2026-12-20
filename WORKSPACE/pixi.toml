@@ -43,8 +43,10 @@ scripts = ["pixi-activate.bat"]
 [activation.env]
 # The Docker image runs with the default RMW; cyclonedds is installed so
 # `export RMW_IMPLEMENTATION=rmw_cyclonedds_cpp` works like in env.sh.
+# COLCON_DEFAULTS_FILE is set in pixi-activate.sh/.bat instead: pixi does not expand
+# $PIXI_PROJECT_ROOT in this table on Windows, so colcon would crawl all of WORKSPACE/
+# (including the ROS 1 gpd_ros in issues_solvers/) and fail on it.
 ROS_DISTRO = "jazzy"
-COLCON_DEFAULTS_FILE = "$PIXI_PROJECT_ROOT/colcon-defaults.yaml"
 
 [tasks]
 setup = { cmd = "mkdir -p src && vcs import --recursive src < summit.repos && python patch_src.py", description = "Clone the workspace repos into src/ and apply patch_src.py" }
