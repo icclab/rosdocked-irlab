@@ -1,7 +1,8 @@
 name: pixi-platforms
 
 # Checks that the pixi workspace in WORKSPACE/ installs, sets up and builds on
-# Linux, macOS (Apple Silicon) and Windows. The simulation itself is not run
+# Linux, macOS (Apple Silicon; macos-15, because the macos-14 runner label was
+# rejected for this repository) and Windows. The simulation itself is not run
 # (no GPU or display on the runners).
 on:
   workflow_dispatch:
@@ -19,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-14, windows-2022]
+        os: [ubuntu-24.04, macos-15, windows-2022]
     steps:
       - uses: actions/checkout@v7.0.1
 
