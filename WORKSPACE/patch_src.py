@@ -32,3 +32,13 @@ if sys.platform == "win32":
         "kdl_kinematics_plugin/KDLKinematicsPlugin",
         "arm IK switched from trac_ik to KDL (no trac_ik on Windows)",
     )
+
+
+# Not needed on any platform and not buildable without the vendor driver stack:
+# only the gripper's description package is used. (A Python step, not `touch` in
+# the pixi task, so that it also runs in pixi's cross-platform shell on Windows.)
+for pkg in ("robotiq_driver", "robotiq_controllers", "robotiq_hardware_tests"):
+    ignore = SRC / "ros2_robotiq_gripper" / pkg / "COLCON_IGNORE"
+    if ignore.parent.is_dir() and not ignore.exists():
+        ignore.touch()
+        print(f"patch_src: ros2_robotiq_gripper/{pkg}: COLCON_IGNORE added")

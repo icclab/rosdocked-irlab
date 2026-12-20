@@ -1,0 +1,55 @@
+name: pixi-platforms
+
+# Checks that the pixi workspace in WORKSPACE/ installs, sets up and builds on
+# Linux, macOS (Apple Silicon; macos-15, because the macos-14 runner label was
+# rejected for this repository) and Windows. The simulation itself is not run
+# (no GPU or display on the runners).
+on:
+  workflow_dispatch:
+  push:
+    branches: [jazzy]
+    paths:
+      - "WORKSPACE/**"
+      - ".github/workflows/pixi-platforms.yml"
+  pull_request:
+    branches: [jazzy]
+    paths:
+      - "WORKSPACE/**"
+      - ".github/workflows/pixi-platforms.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  pixi:
+    name: pixi (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15, windows-2022]
+    steps:
+      - uses: actions/checkout@v7.0.1
+
+      - uses: prefix-dev/setup-pixi@v0.11.4
+        with:
+          pixi-version: v0.84.1
+          manifest-path: WORKSPACE/pixi.toml
+          locked: true
+          cache: true
+
+      - name: Install environment
+        run: pixi install --locked --manifest-path WORKSPACE/pixi.toml
+
+      - name: Setup (clone sources, patch)
+        run: pixi run --manifest-path WORKSPACE/pixi.toml setup
+
+      - name: Smoke check (ROS environment activates)
+        run: pixi run --manifest-path WORKSPACE/pixi.toml python -c "import rclpy; print('rclpy ok')"
+
+      - name: Smoke check (ros2 CLI)
+        run: pixi run --manifest-path WORKSPACE/pixi.toml ros2 --help
+
+      - name: Build
+        run: pixi run --manifest-path WORKSPACE/pixi.toml build

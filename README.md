@@ -54,4 +54,12 @@ shows them all.
 cloned repos (see the file). Linux gets the full stack. On macOS and Windows a few
 packages RoboStack does not build are missing (listed at the top of
 `WORKSPACE/pixi.toml`); none is needed for the simulation, and on Windows the arm's
-MoveIt IK solver is switched from trac_ik to KDL. Only Linux has been tested so far.
+MoveIt IK solver is switched from trac_ik to KDL.
+
+What is verified: `.github/workflows/pixi-platforms.yml` runs `pixi install --locked`,
+`pixi run setup`, an `import rclpy` / `ros2 --help` check and `pixi run build` (all nine
+packages of `summit.repos`) on `ubuntu-24.04`, `macos-15` (Apple Silicon) and
+`windows-2022` GitHub runners. The simulation, navigation and MoveIt launches
+(`pixi run sim` etc.) are only run by hand, on Linux; on macOS and Windows they have
+not been run, because the runners have no display or GPU. Treat macOS and Windows as
+"installs and builds" until someone has launched them there.
