@@ -47,7 +47,7 @@ ROS_DISTRO = "jazzy"
 COLCON_DEFAULTS_FILE = "$PIXI_PROJECT_ROOT/colcon-defaults.yaml"
 
 [tasks]
-setup = { cmd = "mkdir -p src && vcs import --recursive src < summit.repos && touch src/ros2_robotiq_gripper/robotiq_driver/COLCON_IGNORE src/ros2_robotiq_gripper/robotiq_controllers/COLCON_IGNORE src/ros2_robotiq_gripper/robotiq_hardware_tests/COLCON_IGNORE && python patch_src.py", description = "Clone the workspace repos into src/ and apply patch_src.py" }
+setup = { cmd = "mkdir -p src && vcs import --recursive src < summit.repos && python patch_src.py", description = "Clone the workspace repos into src/ and apply patch_src.py" }
 update = { cmd = "vcs pull src && python patch_src.py", description = "git pull every repo in src/" }
 build = { cmd = "colcon build --symlink-install", description = "Build the workspace (Release, see colcon-defaults.yaml)" }
 clean = { cmd = "rm -rf build install log", description = "Remove colcon build output" }
