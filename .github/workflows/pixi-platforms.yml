@@ -7,7 +7,15 @@ name: pixi-platforms
 on:
   workflow_dispatch:
   push:
-    branches: [ci/pixi-platforms]
+    branches: [jazzy]
+    paths:
+      - "WORKSPACE/**"
+      - ".github/workflows/pixi-platforms.yml"
+  pull_request:
+    branches: [jazzy]
+    paths:
+      - "WORKSPACE/**"
+      - ".github/workflows/pixi-platforms.yml"
 
 permissions:
   contents: read
